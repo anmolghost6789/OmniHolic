@@ -120,3 +120,4 @@ Deploy to Vercel:
 4. Set `ENABLE_TEST_PAYMENT_SIMULATOR=false` in production.
 5. Verify live Razorpay webhook signature verification, Telegram test ping from `/admin`, and enable TOTP MFA on every administrator account.
 
+
