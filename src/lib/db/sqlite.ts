@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { LOCAL_SQLITE_SCHEMA } from "./local-schema.ts";
 import {
@@ -42,22 +43,48 @@ function chunkText(text: string, maxChars = 650): string[] {
 export function getSqliteDb(): SqliteDb {
   if (cachedDb) return cachedDb;
 
-  const dataDir = path.join(process.cwd(), ".data");
-  if (!fs.existsSync(dataDir)) {
-    fs.mkdirSync(dataDir, { recursive: true });
-  }
-  const dbPath = path.join(dataDir, "everest.sqlite");
-
   // Load Node 24 built-in node:sqlite via process.getBuiltinModule (bundler & Turbopack safe)
   const getBuiltin = (process as unknown as { getBuiltinModule?: (id: string) => unknown }).getBuiltinModule;
   const sqliteMod = (getBuiltin ? getBuiltin("node:sqlite") : null) as {
     DatabaseSync: new (filePath: string) => SqliteDb;
   } | null;
   if (!sqliteMod?.DatabaseSync) {
-    throw new Error("Node 22.5+ / 24+ built-in node:sqlite is required for local database mode, or configure Supabase PostgreSQL env vars.");
+    throw new Error("Node 22.5+ / 24+ built-in node:sqlite is required. Set Node.js version to 24.x in Vercel project settings or configure Supabase PostgreSQL.");
   }
-  const db = new sqliteMod.DatabaseSync(dbPath);
-  db.exec(LOCAL_SQLITE_SCHEMA);
+
+  let db: SqliteDb;
+  const isServerless = Boolean(process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME);
+
+  if (isServerless) {
+    const tmpPath = path.join(os.tmpdir(), "omniholic.sqlite");
+    try {
+      db = new sqliteMod.DatabaseSync(tmpPath);
+    } catch {
+      db = new sqliteMod.DatabaseSync(":memory:");
+    }
+  } else {
+    const dataDir = path.join(process.cwd(), ".data");
+    try {
+      if (!fs.existsSync(dataDir)) {
+        fs.mkdirSync(dataDir, { recursive: true });
+      }
+      db = new sqliteMod.DatabaseSync(path.join(dataDir, "everest.sqlite"));
+    } catch {
+      // Fallback for read-only container filesystems
+      try {
+        db = new sqliteMod.DatabaseSync(path.join(os.tmpdir(), "omniholic.sqlite"));
+      } catch {
+        db = new sqliteMod.DatabaseSync(":memory:");
+      }
+    }
+  }
+
+  try {
+    db.exec(LOCAL_SQLITE_SCHEMA);
+  } catch {
+    // Retry without WAL pragma if filesystem does not support shared-memory WAL files
+    db.exec(LOCAL_SQLITE_SCHEMA.replace("PRAGMA journal_mode = WAL;", "PRAGMA journal_mode = DELETE;"));
+  }
   ensureSeedData(db);
   cachedDb = db;
   return db;

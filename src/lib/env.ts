@@ -48,6 +48,8 @@ export function getIntegrationStatusSummary() {
       configured: isSupabaseConfigured(),
       label: isSupabaseConfigured()
         ? "Supabase PostgreSQL (Connected)"
+        : process.env.VERCEL
+        ? "Vercel ephemeral /tmp SQLite — resets across cold starts; connect Supabase PostgreSQL for persistent storage"
         : "Local SQLite database — configure Supabase env vars for production",
     },
     razorpay: {

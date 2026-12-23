@@ -4,6 +4,9 @@
   "private": true,
   "description": "OMNIHOLIC (Omniholic.com) — Licensed digital software, AI tools, creative suites, and developer APIs.",
   "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
