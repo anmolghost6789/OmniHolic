@@ -88,7 +88,7 @@ export function ProductDetailClient({
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <div className="product-page mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       <nav aria-label="Breadcrumb" className="mb-6 text-xs text-fg-muted">
         <Link href="/" className="hover:text-fg">Home</Link>
         <span className="mx-2">/</span>
@@ -102,7 +102,7 @@ export function ProductDetailClient({
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
         {/* Left: Product Overview & Selectable Variant Cards */}
         <div className="lg:col-span-7">
-          <div className="flex items-start gap-4">
+          <div className="product-intro flex flex-col items-start gap-4 sm:flex-row">
             <BrandMark slug={product.brand_icon_slug} brand={product.brand} size="lg" />
             <div className="min-w-0 flex-1">
               <div className="text-xs font-semibold uppercase tracking-wider text-accent">
@@ -263,7 +263,7 @@ export function ProductDetailClient({
 
         {/* Right: Sticky Purchase Card */}
         <aside className="lg:col-span-5">
-          <div className="sticky top-24 rounded-2xl border border-line bg-surface p-6 shadow-sm">
+          <div className="purchase-panel lg:sticky lg:top-28 rounded-2xl border border-line bg-surface p-6 shadow-sm">
             <div className="flex items-center justify-between gap-2">
               <Badge tone={stockMeta.tone}>
                 <span className="h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true" />
@@ -273,7 +273,7 @@ export function ProductDetailClient({
               <span className="font-mono text-xs text-fg-muted">SKU: {selected.sku}</span>
             </div>
 
-            <div className="mt-5 flex items-baseline gap-3">
+            <div className="mt-5 flex flex-wrap items-baseline gap-3">
               <span className="font-mono text-3xl font-bold text-fg tabular-nums">
                 {formatMoney(price.amount_minor, currency)}
               </span>
@@ -332,10 +332,10 @@ export function ProductDetailClient({
                 <Button size="lg" className="w-full" disabled={adding} onClick={() => void addToCart(true)}>
                   Buy Now
                 </Button>
-                <div className="grid grid-cols-5 gap-2">
+                <div className="grid grid-cols-[1fr_44px] gap-2">
                   <Button
                     variant="outline"
-                    className="col-span-4"
+                    className="min-w-0"
                     disabled={adding}
                     onClick={() => void addToCart(false)}
                   >

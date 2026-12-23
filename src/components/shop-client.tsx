@@ -74,16 +74,17 @@ export function ShopClient({
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       <div className="mb-8">
-        <h1 className="font-display text-3xl font-bold tracking-tight text-fg">Digital Marketplace</h1>
+        <p className="section-label">Omniholic store</p>
+        <h1 className="font-display text-3xl font-bold tracking-tight text-fg">Digital <span>marketplace</span></h1>
         <p className="mt-1.5 text-sm text-fg-muted">
           Browse {initialProducts.length} listings across {categories.length} categories. Live stock &amp; pricing in {currency}.
         </p>
       </div>
 
       {/* Filters Toolbar */}
-      <div className="mb-8 rounded-xl border border-line bg-subtle p-4">
-        <div className="grid grid-cols-1 gap-3 md:grid-cols-12">
-          <div className="relative md:col-span-4">
+      <div className="filter-panel mb-8 rounded-2xl border border-line bg-surface p-4 sm:p-5">
+        <div className="grid grid-cols-2 gap-2 sm:gap-3 xl:grid-cols-12">
+          <div className="relative col-span-2 xl:col-span-4">
             <Search className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-fg-muted" aria-hidden="true" />
             <Input
               value={query}
@@ -93,7 +94,7 @@ export function ShopClient({
               aria-label="Search products"
             />
           </div>
-          <div className="md:col-span-2">
+          <div className="min-w-0 xl:col-span-2">
             <Select value={category} onChange={(e) => setCategory(e.target.value)} aria-label="Filter by category">
               <option value="">All Categories</option>
               {categories.map((c) => (
@@ -101,7 +102,7 @@ export function ShopClient({
               ))}
             </Select>
           </div>
-          <div className="md:col-span-2">
+          <div className="min-w-0 xl:col-span-2">
             <Select value={duration} onChange={(e) => setDuration(e.target.value)} aria-label="Filter by duration">
               <option value="">Any Duration</option>
               <option value="month">Monthly</option>
@@ -109,13 +110,13 @@ export function ShopClient({
               <option value="30">30 Days</option>
             </Select>
           </div>
-          <div className="md:col-span-2">
+          <div className="min-w-0 xl:col-span-2">
             <Select value={availability} onChange={(e) => setAvailability(e.target.value)} aria-label="Filter by availability">
               <option value="all">All Stock States</option>
               <option value="in_stock">In Stock Only</option>
             </Select>
           </div>
-          <div className="md:col-span-2">
+          <div className="min-w-0 xl:col-span-2">
             <Select value={sort} onChange={(e) => setSort(e.target.value)} aria-label="Sort products">
               <option value="featured">Featured</option>
               <option value="popular">Popularity</option>

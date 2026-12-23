@@ -19,7 +19,8 @@ export default function FaqPage() {
     <div className="flex min-h-screen flex-col">
       <SiteHeader />
       <main className="flex-1 mx-auto w-full max-w-3xl px-4 py-14 sm:px-6">
-        <h1 className="font-display text-3xl font-bold tracking-tight text-fg">Frequently Asked Questions</h1>
+        <p className="section-label">Help center</p>
+            <h1 className="font-display text-3xl font-bold tracking-tight text-fg">Frequently Asked Questions</h1>
         <div className="mt-8 divide-y divide-line rounded-xl border border-line bg-surface">
           {ITEMS.map((item) => (
             <details key={item.q} className="group px-5 py-4">

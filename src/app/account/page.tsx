@@ -166,6 +166,7 @@ export default function AccountPage() {
       <main className="flex-1 mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-4 border-b border-line pb-6 sm:flex-row sm:items-end">
           <div>
+            <p className="section-label">Your workspace</p>
             <h1 className="font-display text-3xl font-bold tracking-tight text-fg">
               {user ? `Welcome, ${user.fullName.split(" ")[0]}` : "Customer Portal"}
             </h1>
@@ -405,6 +406,11 @@ export default function AccountPage() {
           ) : (
             <Card className="max-w-xl p-6">
               <h2 className="font-display text-base font-semibold text-fg">Account Profile</h2>
+              <form action="/api/auth/google" method="post" className="mt-4">
+                <input type="hidden" name="link" value="yes" />
+                <Button type="submit" variant="outline">Link Google account</Button>
+                <p className="mt-2 text-xs text-fg-muted">Choose the Google account with your profile email.</p>
+              </form>
               <form onSubmit={saveProfile} className="mt-4 space-y-4">
                 <div>
                   <label htmlFor="pf-name" className="mb-1 block text-xs font-medium text-fg">Full Name</label>

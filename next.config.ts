@@ -34,7 +34,7 @@ const nextConfig: NextConfig = {
               "connect-src 'self' https://*.supabase.co https://api.razorpay.com https://lumberjack.razorpay.com",
               "object-src 'none'",
               "base-uri 'self'",
-              "form-action 'self'",
+              "form-action 'self' https://accounts.google.com",
             ].join("; "),
           },
         ],

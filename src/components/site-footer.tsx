@@ -48,7 +48,7 @@ export function SiteFooter() {
               <label htmlFor="newsletter-email" className="sr-only">
                 Email address for Omniholic updates
               </label>
-              <input
+              <input style={{ minWidth: 0 }}
                 id="newsletter-email"
                 type="email"
                 required

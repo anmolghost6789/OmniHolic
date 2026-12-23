@@ -41,14 +41,14 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-subtle px-4 py-12">
-      <Card className="w-full max-w-md p-8">
+    <div className="access-page flex min-h-screen items-center justify-center bg-subtle px-4 py-12">
+      <Card className="access-card w-full max-w-md p-5 sm:p-9">
         <div className="mb-5">
           <OmniholicLogo size="md" />
           <div className="mt-1.5 text-[11px] text-fg-muted">Admin Console · RBAC &amp; TOTP MFA Protected</div>
         </div>
 
-        <h1 className="font-display text-xl font-bold text-fg">Administrator Sign In</h1>
+        <h1 className="font-display text-xl font-bold text-fg">Admin sign in</h1>
         <p className="mt-1 text-xs text-fg-muted">
           Separate from customer authentication. All admin actions are recorded in the audit log.
         </p>

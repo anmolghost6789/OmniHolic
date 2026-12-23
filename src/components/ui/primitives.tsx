@@ -31,7 +31,7 @@ export function Card({ className, ...props }: React.HTMLAttributes<HTMLDivElemen
   return (
     <div
       className={cn(
-        "rounded-2xl border border-line bg-surface text-fg shadow-[var(--card-shadow)] transition-colors",
+        "shell-card min-w-0 rounded-2xl border border-line bg-surface text-fg shadow-[var(--card-shadow)] transition-colors",
         className
       )}
       {...props}
@@ -44,7 +44,7 @@ export const Input = React.forwardRef<HTMLInputElement, React.InputHTMLAttribute
     <input
       ref={ref}
       className={cn(
-        "flex h-10 w-full rounded-lg border border-line-strong bg-surface px-3 py-2 text-sm text-fg placeholder:text-fg-muted transition-colors focus-visible:border-accent disabled:cursor-not-allowed disabled:opacity-50",
+        "flex h-10 min-w-0 w-full rounded-xl border border-line-strong bg-surface px-3 py-2 text-sm text-fg placeholder:text-fg-muted transition-colors focus-visible:border-accent disabled:cursor-not-allowed disabled:opacity-50",
         className
       )}
       {...props}
@@ -73,7 +73,7 @@ export const Select = React.forwardRef<HTMLSelectElement, React.SelectHTMLAttrib
     <select
       ref={ref}
       className={cn(
-        "flex h-10 w-full rounded-lg border border-line-strong bg-surface px-3 py-2 text-sm text-fg transition-colors focus-visible:border-accent disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer",
+        "flex h-10 min-w-0 w-full rounded-xl border border-line-strong bg-surface px-3 py-2 text-sm text-fg transition-colors focus-visible:border-accent disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer",
         className
       )}
       {...props}
@@ -98,7 +98,7 @@ export function EmptyState({
   action?: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-line-strong bg-subtle/50 px-6 py-12 text-center">
+    <div className="flex flex-col items-center justify-center empty-panel rounded-2xl border border-line bg-surface px-6 py-12 text-center">
       {icon && <div className="mb-3 text-fg-muted">{icon}</div>}
       <h3 className="font-display text-base font-semibold text-fg">{title}</h3>
       <p className="mt-1 max-w-md text-sm text-fg-muted">{description}</p>

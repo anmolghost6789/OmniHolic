@@ -12,7 +12,6 @@ import {
   Terminal,
   MessageCircle,
   CreditCard,
-  Award,
   Sparkles,
   Clapperboard,
   PenTool,
@@ -28,8 +27,7 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { ProductCard } from "@/components/product-card";
 import { BrandMark } from "@/components/brand-mark";
-import { Button } from "@/components/ui/button";
-import { FadeIn, HeroParallaxStage, ParallaxGlow, StaggerGroup, StaggerItem } from "@/components/motion";
+import { FadeIn, StaggerGroup, StaggerItem } from "@/components/motion";
 import { getStoreSetting, listCategories, listProducts } from "@/lib/services/catalogue";
 import { getSqliteDb } from "@/lib/db/sqlite";
 import type { Product } from "@/lib/types";
@@ -134,14 +132,7 @@ export default function HomePage() {
   });
   const categories = listCategories();
   const featured = listProducts({ featured: true, limit: 4 });
-  const bestSellers = listProducts({ bestSeller: true, limit: 4 });
-  const aiTools = listProducts({ categorySlug: "ai-assistants", limit: 4 });
-  const videoTools = listProducts({ categorySlug: "video-creative", limit: 4 });
-  const designTools = listProducts({ categorySlug: "design-software", limit: 4 });
-  const productivityTools = listProducts({ categorySlug: "productivity", limit: 4 });
-  const streamingTools = listProducts({ categorySlug: "streaming", limit: 4 });
   const apiTools = listProducts({ categorySlug: "ai-api-marketplace", limit: 4 });
-  const newArrivals = listProducts({ newArrival: true, limit: 4 });
   const offers = listProducts({ specialOffer: true, limit: 4 });
 
   // Only genuine fulfilled-purchase reviews — zero fabricated testimonials
@@ -156,107 +147,39 @@ export default function HomePage() {
     )
     .all();
 
-  const showcaseBrands = [
-    { brand: "Google Gemini", slug: "googlegemini", label: "AI Assistants", tag: "Monthly & Annual" },
-    { brand: "Anthropic", slug: "anthropic", label: "Claude Plans", tag: "Authorized Seat" },
-    { brand: "Figma", slug: "figma", label: "Design Seats", tag: "Pro Workspace" },
-    { brand: "Notion", slug: "notion", label: "Productivity", tag: "Plus Annual" },
-    { brand: "ElevenLabs", slug: "elevenlabs", label: "Voice API", tag: "BYOK Ready" },
-    { brand: "Perplexity", slug: "perplexity", label: "Search AI", tag: "Official Voucher" },
-    { brand: "NordVPN", slug: "nordvpn", label: "Security", tag: "Retail Code" },
-    { brand: "Spotify", slug: "spotify", label: "Entertainment", tag: "Prepaid Gift" },
-    { brand: "Autodesk", slug: "autodesk", label: "Engineering", tag: "Commercial" },
+  const keys = [
+    ["Notion", "notion", "notion-plus"],
+    ["Spotify", "spotify", "spotify-gift-voucher"],
+    ["Figma", "figma", "figma-professional"],
+    ["Claude", "anthropic", "claude-pro-plans"],
+    ["Gemini", "googlegemini", "google-ai-gemini-plans"],
+    ["Netflix", "netflix", "netflix-official-gift-card"],
+    ["Perplexity", "perplexity", "perplexity-pro"],
   ];
 
   return (
-    <div className="flex min-h-screen flex-col bg-canvas">
+    <div className="flex min-h-screen flex-col storefront">
       <SiteHeader announcement={announcement} />
 
       <main className="flex-1">
-        {/* HERO SECTION — Apple-inspired airy centered showcase with subtle parallax */}
-        <section className="omniholic-hero-mesh relative overflow-hidden border-b border-line/60">
-          <ParallaxGlow className="left-1/2 top-12 h-[420px] w-[760px] -translate-x-1/2 rounded-full bg-gradient-to-r from-[#0071E3]/10 via-[#5E5CE6]/8 to-[#38BDF8]/10 blur-3xl" />
-
-          <div className="relative mx-auto max-w-7xl px-4 pb-20 pt-16 sm:px-6 sm:pb-28 sm:pt-24 lg:px-8">
-            <FadeIn className="mx-auto max-w-3xl text-center">
-              <div className="inline-flex items-center gap-2 rounded-full border border-line bg-surface/85 px-3.5 py-1 text-[12px] font-medium text-fg-secondary shadow-xs backdrop-blur-md">
-                <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
-                Omniholic.com · Independent Digital Marketplace
-              </div>
-
-              <h1 className="mt-6 font-display text-4xl font-bold leading-[1.06] tracking-[-0.032em] text-fg sm:text-6xl lg:text-[4.25rem]">
-                Digital software,
-                <br />
-                <span className="bg-gradient-to-r from-[#1D1D1F] via-[#0071E3] to-[#5E5CE6] bg-clip-text text-transparent dark:from-[#F5F5F7] dark:via-[#2997FF] dark:to-[#9E9BFF]">
-                  remarkably refined.
-                </span>
-              </h1>
-
-              <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-fg-secondary sm:text-[1.1875rem]">
-                OMNIHOLIC brings licensed software subscriptions, AI tools, creative applications, prepaid vouchers, and BYOK developer APIs into one calm, transparent store.
-              </p>
-
-              <div className="mt-9 flex flex-wrap items-center justify-center gap-3.5">
-                <Link href="/shop">
-                  <Button variant="accent" size="lg">
-                    Shop All Products
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </Button>
-                </Link>
-                <Link href="/shop?category=ai-assistants">
-                  <Button variant="outline" size="lg">
-                    Explore AI Tools
-                  </Button>
-                </Link>
-              </div>
-            </FadeIn>
-
-            {/* Parallax Bento Brand Showcase */}
-            <HeroParallaxStage className="mx-auto mt-16 max-w-5xl">
-              <div className="rounded-3xl border border-line/80 bg-surface/80 p-4 shadow-[0_24px_64px_-24px_rgba(0,0,0,0.12)] backdrop-blur-xl sm:p-6">
-                <div className="mb-4 flex flex-wrap items-center justify-between gap-2 px-1">
-                  <div className="text-xs font-semibold tracking-tight text-fg">
-                    Curated software ecosystem on Omniholic.com
-                  </div>
-                  <div className="flex items-center gap-2 text-[11px] text-fg-muted">
-                    <span className="font-mono">{categories.length} categories</span>
-                    <span>·</span>
-                    <span>INR &amp; USD</span>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-9">
-                  {showcaseBrands.map((b) => (
-                    <Link
-                      key={b.brand}
-                      href={`/shop?q=${encodeURIComponent(b.brand.split(" ")[0])}`}
-                      className="group flex flex-col items-center rounded-2xl border border-line/80 bg-subtle/70 px-2.5 py-4 text-center transition-all duration-200 hover:-translate-y-0.5 hover:border-line-strong hover:bg-surface hover:shadow-md"
-                    >
-                      <BrandMark
-                        slug={b.slug}
-                        brand={b.brand}
-                        size="md"
-                        className="rounded-xl bg-surface shadow-xs group-hover:scale-105 transition-transform"
-                      />
-                      <div className="mt-2.5 w-full truncate text-[12px] font-semibold text-fg">
-                        {b.brand}
-                      </div>
-                      <div className="mt-0.5 w-full truncate text-[10px] text-fg-muted">
-                        {b.tag}
-                      </div>
-                    </Link>
-                  ))}
-                </div>
-
-                <p className="mt-4 px-1 text-center text-[11px] text-fg-muted">
-                  Third-party brand marks are displayed strictly for product identification and belong to their respective owners.
-                </p>
-              </div>
-            </HeroParallaxStage>
+        <section className="showroom">
+          <div>
+            <p className="kicker"><Layers size={16}/> Digital marketplace</p>
+            <h1>Premium tools.<br/><span>One place.</span></h1>
+            <p className="intro">Find licensed software, AI subscriptions and developer APIs. Compare plans and pay in INR or USD.</p>
+            <div className="actions">
+              <Link href="/shop">Shop all products <ArrowRight size={18}/></Link>
+              <Link href="/shop?category=ai-assistants"><Sparkles size={17}/>Explore AI tools</Link>
+            </div>
+          </div>
+          <div className="constellation">
+            {keys.map(([brand, slug, product]) => (
+              <Link key={slug} href={"/products/" + product} aria-label={brand} title={brand}>
+                <BrandMark slug={slug} brand={brand}/>
+              </Link>
+            ))}
           </div>
         </section>
-
-        {/* SECURE PAYMENT & TRUST STRIP */}
         <section className="border-b border-line/70 bg-surface py-6">
           <div className="mx-auto grid max-w-7xl grid-cols-2 gap-4 px-4 sm:px-6 md:grid-cols-3 lg:grid-cols-6 lg:px-8">
             {[
@@ -282,8 +205,15 @@ export default function HomePage() {
             })}
           </div>
         </section>
-
-        {/* CATEGORY BENTO GRID */}
+        <ProductSection
+          id="featured"
+          eyebrow="Featured"
+          title="Featured products"
+          description="Curated subscriptions, creative suites, and developer toolkits with live inventory."
+          products={featured}
+          viewAllHref="/shop?sort=featured"
+          tinted
+        />
         <section className="bg-canvas py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <FadeIn className="mb-10 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
@@ -292,7 +222,7 @@ export default function HomePage() {
                   Categories
                 </p>
                 <h2 className="mt-1.5 font-display text-3xl font-bold tracking-[-0.024em] text-fg">
-                  Explore by discipline.
+                  Shop by category
                 </h2>
               </div>
               <Link href="/shop" className="text-sm font-medium text-accent hover:underline underline-offset-4">
@@ -314,7 +244,7 @@ export default function HomePage() {
                           <Icon className="h-4 w-4" aria-hidden="true" />
                         </span>
                         <span className="font-mono text-[11px] text-fg-muted tabular-nums">
-                          {cat.product_count ?? 0} plans
+                          {cat.product_count ?? 0} {cat.product_count === 1 ? "plan" : "plans"}
                         </span>
                       </div>
                       <div className="mt-4">
@@ -330,51 +260,6 @@ export default function HomePage() {
             </StaggerGroup>
           </div>
         </section>
-
-        {/* CURATED MARKETPLACE SECTIONS */}
-        <ProductSection
-          id="featured"
-          eyebrow="Featured"
-          title="Popular essentials."
-          description="Curated subscriptions, creative suites, and developer toolkits with live inventory."
-          products={featured}
-          viewAllHref="/shop?sort=featured"
-          tinted
-        />
-        <ProductSection
-          id="ai-tools"
-          eyebrow="AI Assistants"
-          title="Intelligence for everyday work."
-          description="Individual and team AI subscriptions provisioned cleanly on your own account."
-          products={aiTools}
-          viewAllHref="/shop?category=ai-assistants"
-        />
-        <ProductSection
-          id="video-tools"
-          eyebrow="Video & Creative"
-          title="Made for editors and studios."
-          description="Official creative video editors and licensed generative media subscriptions."
-          products={videoTools}
-          viewAllHref="/shop?category=video-creative"
-          tinted
-        />
-        <ProductSection
-          id="design-tools"
-          eyebrow="Design"
-          title="Tools for visual craft."
-          description="Collaborative UI/UX seats and brand design plans."
-          products={designTools}
-          viewAllHref="/shop?category=design-software"
-        />
-        <ProductSection
-          id="productivity"
-          eyebrow="Productivity"
-          title="Calm, connected workspaces."
-          description="Cloud office suites, notes, and team software with clear term tracking."
-          products={productivityTools}
-          viewAllHref="/shop?category=productivity"
-          tinted
-        />
         <ProductSection
           id="api-tools"
           eyebrow="Developers"
@@ -384,90 +269,13 @@ export default function HomePage() {
           viewAllHref="/api-marketplace"
         />
         <ProductSection
-          id="streaming"
-          eyebrow="Entertainment"
-          title="Official prepaid vouchers."
-          description="Genuine regional gift cards applied to your own account — zero shared login slots."
-          products={streamingTools}
-          viewAllHref="/shop?category=streaming"
-          tinted
-        />
-        <ProductSection
-          id="best-sellers"
-          eyebrow="Highlights"
-          title="Frequently chosen."
-          description="Core digital software plans across creative, developer, and business categories."
-          products={bestSellers}
-          viewAllHref="/shop?sort=popular"
-        />
-        <ProductSection
-          id="new-arrivals"
-          eyebrow="Latest"
-          title="Recently added."
-          description="Newest licensed plans and developer toolkit releases on Omniholic.com."
-          products={newArrivals}
-          viewAllHref="/shop?sort=newest"
-          tinted
-        />
-        <ProductSection
           id="offers"
           eyebrow="Offers"
-          title="Verifiable savings."
+          title="Current offers"
           description="Transparent annual billing tiers and active promotional listings — no fake markups."
           products={offers}
           viewAllHref="/offers"
         />
-
-        {/* WARRANTY, SECURITY & TRUST SECTION */}
-        <section className="border-t border-line/70 bg-subtle py-20">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <FadeIn className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-              <div className="lg:col-span-5">
-                <p className="text-[12px] font-semibold uppercase tracking-[0.1em] text-accent">
-                  Built on Clarity
-                </p>
-                <h2 className="mt-2 font-display text-3xl font-bold tracking-[-0.025em] text-fg sm:text-4xl">
-                  Transparency in every checkout.
-                </h2>
-                <p className="mt-4 text-[15px] leading-relaxed text-fg-secondary">
-                  Every listing on Omniholic.com discloses its exact license type, region, activation method, delivery speed, and warranty coverage before you pay. We never hide auto-renewals, credential sharing, or currency surcharges.
-                </p>
-                <div className="mt-7 flex flex-wrap gap-3">
-                  <Link href="/policies/license-terms">
-                    <Button variant="primary" size="md">
-                      Read License &amp; Warranty Terms
-                    </Button>
-                  </Link>
-                  <Link href="/support">
-                    <Button variant="outline" size="md">
-                      Contact Support
-                    </Button>
-                  </Link>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
-                {[
-                  { icon: Award, title: "Per-Plan Warranty", desc: "Support coverage matches the stated subscription term on each variant card." },
-                  { icon: Lock, title: "Encrypted License Vault", desc: "Voucher codes are encrypted with AES-256-GCM at rest and unlocked only for the buyer." },
-                  { icon: Layers, title: "Idempotent Payments", desc: "Server-side signature & webhook verification prevents duplicate charges or double delivery." },
-                  { icon: Terminal, title: "Scoped API Security", desc: "BYOK-first integrations with SHA-256 hashed tokens, RPM limits, and instant revocation." },
-                ].map((f) => {
-                  const Icon = f.icon;
-                  return (
-                    <div key={f.title} className="omniholic-card rounded-2xl border border-line bg-surface p-6">
-                      <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-info-bg text-accent">
-                        <Icon className="h-5 w-5" aria-hidden="true" />
-                      </span>
-                      <h3 className="mt-4 font-display text-base font-semibold text-fg">{f.title}</h3>
-                      <p className="mt-1.5 text-sm leading-relaxed text-fg-muted">{f.desc}</p>
-                    </div>
-                  );
-                })}
-              </div>
-            </FadeIn>
-          </div>
-        </section>
 
         {/* HOW IT WORKS */}
         <section className="border-t border-line/70 bg-canvas py-20">

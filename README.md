@@ -45,6 +45,16 @@ Visit:
 
 ---
 
+### Google customer sign-in
+
+Create a Web application OAuth client in Google Cloud. Register the exact redirect URI
+`http://localhost:3000/api/auth/google` for development and `https://YOUR-DOMAIN/api/auth/google` for production.
+Set `NEXT_PUBLIC_SITE_URL` to the matching site origin and add `GOOGLE_CLIENT_ID` and
+`GOOGLE_CLIENT_SECRET` to the server environment. Restart locally or rebuild the deployment.
+Keep the client secret out of public variables. Existing customers sign in with their password
+and select **Profile & Referral → Link Google account** before using Google. The SQLite
+runtime stores the Google subject in `google_identities`. Admin authentication is unchanged.
+
 ## 2. Database Schema & Supabase PostgreSQL Migrations
 
 Production PostgreSQL migrations are located in `supabase/migrations/`:

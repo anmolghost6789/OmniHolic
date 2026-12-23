@@ -7,6 +7,7 @@ import { OmniholicLogo } from "@/components/omniholic-logo";
 import { Card, Input } from "@/components/ui/primitives";
 import { Button } from "@/components/ui/button";
 import { useStore } from "@/components/providers";
+import { siGoogle } from "simple-icons";
 
 function LoginForm() {
   const router = useRouter();
@@ -19,7 +20,14 @@ function LoginForm() {
   const [fullName, setFullName] = useState("");
   const [referralCode, setReferralCode] = useState("");
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState("");
+  const messages: Record<string,string> = {
+    unconfigured: "Google sign-in is not configured yet. Please use email and password.",
+    cancelled: "Google sign-in was cancelled.",
+    link: "Sign in with your password first, then link Google under Profile & Referral.",
+    failed: "Google sign-in failed. Check your account and try again.",
+  };
+  const reason = sp.get("google") || "";
+  const [error, setError] = useState(() => Object.hasOwn(messages, reason) ? messages[reason] : "");
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -49,17 +57,17 @@ function LoginForm() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-subtle px-4 py-12">
-      <Card className="w-full max-w-md p-8">
+    <div className="access-page flex min-h-screen items-center justify-center bg-subtle px-4 py-12">
+      <Card className="access-card w-full max-w-md p-5 sm:p-9">
         <Link href="/" className="mb-6 inline-flex">
           <OmniholicLogo size="md" />
         </Link>
 
         <h1 className="font-display text-2xl font-bold tracking-tight text-fg">
-          {mode === "login" ? "Customer Sign In" : "Create Customer Account"}
+          {mode === "login" ? "Welcome back" : "Create your account"}
         </h1>
         <p className="mt-1.5 text-sm text-fg-muted">
-          Access orders, encrypted digital deliveries, invoices, API keys, and support tickets.
+          Manage your orders, licenses and API keys in one place.
         </p>
 
         <div className="mt-5 grid grid-cols-2 rounded-lg border border-line bg-subtle p-1 text-xs font-medium">
@@ -79,6 +87,19 @@ function LoginForm() {
           </button>
         </div>
 
+        <form action="/api/auth/google" method="post">
+          <input type="hidden" name="next" value={nextUrl} />
+          <Button type="submit" variant="outline" className="w-full" disabled={busy}>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+              <path d={siGoogle.path} />
+            </svg>
+            Continue with Google
+          </Button>
+        </form>
+        <div className="mt-5 flex items-center gap-3 text-xs text-fg-muted">
+          <span className="h-px flex-1 bg-line" />or use email<span className="h-px flex-1 bg-line" />
+        </div>
+        {error && <p role="alert" className="mt-3 rounded-lg bg-danger-bg p-3 text-sm text-danger">{error}</p>}
         <form onSubmit={submit} className="mt-5 space-y-4">
           {mode === "register" && (
             <div>
@@ -109,11 +130,6 @@ function LoginForm() {
             </div>
           )}
 
-          {error && (
-            <div role="alert" className="rounded-lg border border-danger/30 bg-danger-bg px-3 py-2 text-xs text-danger">
-              {error}
-            </div>
-          )}
 
           <Button type="submit" size="lg" className="w-full" disabled={busy}>
             {busy ? "Please wait…" : mode === "login" ? "Sign In" : "Create Account"}

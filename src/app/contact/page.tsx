@@ -12,7 +12,8 @@ export default function ContactPage() {
     <div className="flex min-h-screen flex-col">
       <SiteHeader />
       <main className="flex-1 mx-auto w-full max-w-4xl px-4 py-14 sm:px-6">
-        <h1 className="font-display text-3xl font-bold tracking-[-0.025em] text-fg">Contact OMNIHOLIC</h1>
+        <p className="section-label">Get in touch</p>
+            <h1 className="font-display text-3xl font-bold tracking-[-0.025em] text-fg">Contact OMNIHOLIC</h1>
         <p className="mt-2 text-sm text-fg-muted">
           For order lookup, payment verification, authorized activation support, or compliance inquiries, reach us through our tracked channels.
         </p>

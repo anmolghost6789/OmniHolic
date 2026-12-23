@@ -28,7 +28,8 @@ export default function OffersPage() {
     <div className="flex min-h-screen flex-col">
       <SiteHeader />
       <main className="flex-1 mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <h1 className="font-display text-3xl font-bold tracking-tight text-fg">Offers &amp; Verified Coupons</h1>
+        <p className="section-label">Store promotions</p>
+            <h1 className="font-display text-3xl font-bold tracking-tight text-fg">Offers &amp; Verified Coupons</h1>
         <p className="mt-2 text-sm text-fg-muted">
           We only display genuine promotional codes and verifiable annual billing discounts — never inflated strikethrough prices.
         </p>

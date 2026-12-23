@@ -3,7 +3,7 @@
 import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Trash2, ShieldCheck, Tag, CreditCard, AlertTriangle } from "lucide-react";
+import { ShoppingBag, Trash2, ShieldCheck, Tag, CreditCard, AlertTriangle } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { BrandMark } from "@/components/brand-mark";
@@ -197,7 +197,8 @@ export default function CartPage() {
     <div className="flex min-h-screen flex-col">
       <SiteHeader />
       <main className="flex-1 mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
-        <h1 className="font-display text-3xl font-bold tracking-tight text-fg">Cart &amp; Checkout</h1>
+        <p className="section-label">Checkout</p>
+        <h1 className="font-display text-3xl font-bold tracking-tight text-fg">Shopping <span>bag</span></h1>
         <p className="mt-1.5 text-sm text-fg-muted">
           All prices, coupons, stock availability, and charge currencies are verified server-side before order creation.
         </p>
@@ -210,6 +211,7 @@ export default function CartPage() {
         ) : !user ? (
           <div className="mt-8">
             <EmptyState
+              icon={<ShoppingBag size={32} />}
               title="Sign in to view your cart"
               description="Customer carts are securely linked to your account for accurate order tracking and digital delivery."
               action={<Link href="/account/login?next=/cart"><Button>Sign In / Register</Button></Link>}
@@ -218,6 +220,7 @@ export default function CartPage() {
         ) : items.length === 0 ? (
           <div className="mt-8">
             <EmptyState
+              icon={<ShoppingBag size={32} />}
               title="Your cart is empty"
               description="Explore authorized software subscriptions, AI tools, vouchers, and API developer kits."
               action={<Link href="/shop"><Button>Explore Products</Button></Link>}
@@ -227,7 +230,7 @@ export default function CartPage() {
           <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
             <div className="space-y-4 lg:col-span-7">
               {items.map((item) => (
-                <Card key={item.cartItemId} className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
+                <Card key={item.cartItemId} className="flex flex-col gap-4 p-5 xl:flex-row xl:items-center xl:justify-between">
                   <div className="flex items-start gap-3">
                     <BrandMark slug={item.brandIconSlug} brand={item.brand} />
                     <div>
@@ -271,7 +274,7 @@ export default function CartPage() {
             </div>
 
             <aside className="lg:col-span-5">
-              <Card className="sticky top-24 p-6">
+              <Card className="purchase-panel lg:sticky lg:top-28 p-5 sm:p-6">
                 <h2 className="font-display text-lg font-semibold text-fg">Order Summary</h2>
 
                 <div className="mt-4 flex gap-2">
@@ -321,12 +324,12 @@ export default function CartPage() {
                 <div className="mt-5 space-y-2.5">
                   <Button
                     size="lg"
-                    className="w-full"
+                    className="h-auto min-h-12 w-full whitespace-normal px-3 py-3"
                     disabled={busy || !rzConfigured}
                     onClick={() => void handleCheckout("razorpay")}
                   >
                     <CreditCard className="h-4 w-4" aria-hidden="true" />
-                    {rzConfigured ? "Pay Securely with Razorpay" : "Razorpay Pending Configuration"}
+                    {rzConfigured ? "Pay with Razorpay" : "Razorpay unavailable"}
                   </Button>
 
                   {simEnabled && (
@@ -334,11 +337,11 @@ export default function CartPage() {
                       <Button
                         variant="accent"
                         size="lg"
-                        className="w-full"
+                        className="h-auto min-h-12 w-full whitespace-normal px-3 py-3"
                         disabled={busy}
                         onClick={() => void handleCheckout("test_simulator")}
                       >
-                        Complete Test Mode Payment (Dev Simulator)
+                        Simulate test payment
                       </Button>
                       {!rzConfigured && (
                         <p className="rounded-lg border border-line bg-subtle p-2.5 text-[11px] text-fg-muted">

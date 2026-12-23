@@ -55,7 +55,7 @@ export function ProductCard({ product }: { product: Product }) {
           <BrandMark
             slug={product.brand_icon_slug}
             brand={product.brand}
-            className="rounded-xl border-line/80 bg-subtle"
+            className="brand-tile rounded-xl border-line/80 bg-subtle"
           />
           <div className="min-w-0">
             <div className="truncate text-[11px] font-medium text-fg-muted">
@@ -63,7 +63,7 @@ export function ProductCard({ product }: { product: Product }) {
             </div>
             <Link
               href={`/products/${product.slug}`}
-              className="mt-0.5 block truncate font-display text-[15px] font-semibold tracking-[-0.01em] text-fg group-hover:text-accent transition-colors"
+              className="mt-0.5 block break-words font-display text-[15px] font-semibold tracking-[-0.01em] text-fg group-hover:text-accent transition-colors"
             >
               {product.name}
             </Link>

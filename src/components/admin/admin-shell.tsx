@@ -178,19 +178,22 @@ export function AdminShell({ admin }: { admin: { email: string; fullName: string
   const integrations = (overview?.integrations as Record<string, { configured?: boolean; label?: string }>) || {};
 
   return (
-    <div className="flex min-h-screen bg-subtle">
-      {/* Sidebar */}
+    <div className="console-layout flex min-h-screen">
+      {navOpen && (
+        <button type="button" aria-label="Dismiss navigation" onClick={() => setNavOpen(false)}
+          className="fixed inset-0 z-30 bg-black/35 backdrop-blur-sm lg:hidden" />
+      )}
       <aside
         className={cn(
-          "fixed inset-y-0 left-0 z-40 flex w-60 flex-col border-r border-line bg-surface transition-transform lg:static lg:translate-x-0",
-          navOpen ? "translate-x-0" : "-translate-x-full"
+          "fixed inset-y-0 left-0 z-40 flex w-60 flex-col border-r border-line bg-surface transition-transform shrink-0 lg:sticky lg:top-0 lg:h-dvh lg:translate-x-0",
+          navOpen ? "translate-x-0" : "invisible -translate-x-full lg:visible"
         )}
       >
         <div className="flex h-14 items-center justify-between border-b border-line px-4">
           <Link href="/" className="flex items-center">
             <OmniholicLogo size="sm" />
           </Link>
-          <button type="button" onClick={() => setNavOpen(false)} className="lg:hidden text-fg-muted cursor-pointer">
+          <button type="button" aria-label="Close navigation" onClick={() => setNavOpen(false)} className="lg:hidden text-fg-muted cursor-pointer">
             <X className="h-4 w-4" />
           </button>
         </div>
@@ -207,9 +210,9 @@ export function AdminShell({ admin }: { admin: { email: string; fullName: string
                   setNavOpen(false);
                 }}
                 className={cn(
-                  "flex w-full items-center gap-2.5 rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors cursor-pointer text-left",
+                  "flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-[13px] font-medium transition-colors cursor-pointer text-left",
                   section === item.id
-                    ? "bg-action text-action-fg"
+                    ? "primary-fill"
                     : "text-fg-secondary hover:bg-subtle hover:text-fg"
                 )}
               >
@@ -239,7 +242,7 @@ export function AdminShell({ admin }: { admin: { email: string; fullName: string
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-line bg-surface/90 px-4 backdrop-blur-md">
           <div className="flex items-center gap-3">
-            <button type="button" onClick={() => setNavOpen(true)} className="lg:hidden rounded-md p-1.5 border border-line cursor-pointer">
+            <button type="button" aria-label="Open navigation" onClick={() => setNavOpen(true)} className="lg:hidden rounded-md p-1.5 border border-line cursor-pointer">
               <Menu className="h-4 w-4" />
             </button>
             <h1 className="font-display text-base font-bold text-fg">
@@ -247,7 +250,10 @@ export function AdminShell({ admin }: { admin: { email: string; fullName: string
             </h1>
           </div>
           <div className="flex items-center gap-2">
-            <Link href="/" className="text-xs font-medium text-fg-muted hover:text-fg">View Storefront ↗</Link>
+            <Link href="/" className="whitespace-nowrap text-xs font-medium text-fg-muted hover:text-fg">
+              <span className="sm:hidden">Store</span>
+              <span className="hidden sm:inline">View storefront</span> ↗
+            </Link>
             <button
               type="button"
               onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
@@ -259,24 +265,29 @@ export function AdminShell({ admin }: { admin: { email: string; fullName: string
           </div>
         </header>
 
-        <main className="flex-1 p-4 sm:p-6">
+        <main className="mx-auto w-full max-w-[1600px] flex-1 p-3 sm:p-6 xl:p-8">
           {(section === "overview" || section === "reports") && (
             <div className="space-y-5">
-              {/* Honest Integration Health Banner */}
-              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 xl:grid-cols-5">
+              <div>
+                <p className="section-label">Admin console</p>
+                <h2 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
+                  {section === "overview" ? "Store overview" : "Store reports"}
+                </h2>
+              </div>
+              <div className="service-grid grid grid-cols-2 gap-2.5 md:grid-cols-3 xl:grid-cols-5">
                 {Object.entries(integrations).map(([k, v]) => (
                   <div key={k} className="rounded-lg border border-line bg-surface px-3 py-2 text-[11px]">
                     <div className="flex items-center justify-between font-semibold uppercase text-fg">
                       {k}
                       <span className={cn("h-2 w-2 rounded-full", v.configured ? "bg-success" : "bg-warning")} />
                     </div>
-                    <div className="mt-0.5 truncate text-fg-muted">{v.label}</div>
+                    <div className="mt-0.5 break-words text-fg-muted">{v.label}</div>
                   </div>
                 ))}
               </div>
 
               {/* Real DB KPIs */}
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+              <div className="metric-grid grid grid-cols-2 gap-3 sm:grid-cols-3 2xl:grid-cols-6">
                 {[
                   { label: "Revenue (INR)", value: formatMoney(metrics.revenueInrMinor || 0, "INR") },
                   { label: "Revenue (USD)", value: formatMoney(metrics.revenueUsdMinor || 0, "USD") },
@@ -334,7 +345,7 @@ export function AdminShell({ admin }: { admin: { email: string; fullName: string
                 </Card>
               </div>
               {section === "reports" && (
-                <Card className="flex items-center justify-between p-4 text-xs">
+                <Card className="flex flex-wrap items-center justify-between gap-3 p-4 text-xs">
                   <span>Export real order &amp; payment history as CSV report.</span>
                   <a href="/api/admin/orders?format=csv">
                     <Button size="sm" variant="outline"><Download className="h-3.5 w-3.5" /> Export Orders CSV</Button>
@@ -429,7 +440,7 @@ export function AdminShell({ admin }: { admin: { email: string; fullName: string
             <div className="space-y-4">
               <Card className="p-4">
                 <form
-                  className="grid grid-cols-1 gap-2 sm:grid-cols-4"
+                  className="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-4"
                   onSubmit={async (e) => {
                     e.preventDefault();
                     const res = await fetch("/api/admin/categories", {
@@ -518,7 +529,7 @@ export function AdminShell({ admin }: { admin: { email: string; fullName: string
           {(section === "orders" || section === "fulfilment") && (
             <div className="space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex gap-2">
+                <div className="flex flex-wrap gap-2">
                   <Input
                     value={orderSearch}
                     onChange={(e) => setOrderSearch(e.target.value)}
@@ -723,7 +734,7 @@ export function AdminShell({ admin }: { admin: { email: string; fullName: string
             <div className="space-y-4">
               <Card className="p-4">
                 <form
-                  className="grid grid-cols-1 gap-2 sm:grid-cols-5"
+                  className="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-5"
                   onSubmit={async (e) => {
                     e.preventDefault();
                     const res = await fetch("/api/admin/coupons", {

@@ -101,7 +101,7 @@ export function SiteHeader({ announcement }: SiteHeaderProps) {
               <OmniholicLogo size="md" />
             </Link>
 
-            <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-1">
+            <nav aria-label="Main navigation" className="hidden xl:flex items-center gap-1">
               {NAV_LINKS.map((item) => (
                 <Link
                   key={item.href}
@@ -173,7 +173,7 @@ export function SiteHeader({ announcement }: SiteHeaderProps) {
 
             <Link
               href="/cart"
-              aria-label={`Shopping bag with ${cartCount} items`}
+              aria-label={`Shopping bag with ${cartCount} ${cartCount === 1 ? "item" : "items"}`}
               className="relative inline-flex h-9 items-center gap-1.5 rounded-full bg-accent px-3.5 text-xs font-semibold text-accent-fg shadow-xs hover:bg-accent-hover transition-colors"
             >
               <ShoppingBag className="h-3.5 w-3.5" aria-hidden="true" />
@@ -185,7 +185,7 @@ export function SiteHeader({ announcement }: SiteHeaderProps) {
               onClick={() => setMobileOpen((v) => !v)}
               aria-label="Toggle navigation menu"
               aria-expanded={mobileOpen}
-              className="inline-flex lg:hidden h-9 w-9 items-center justify-center rounded-full border border-line text-fg cursor-pointer"
+              className="inline-flex xl:hidden h-9 w-9 items-center justify-center rounded-full border border-line text-fg cursor-pointer"
             >
               {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
@@ -244,7 +244,7 @@ export function SiteHeader({ announcement }: SiteHeaderProps) {
 
         {/* Mobile Nav Drawer */}
         {mobileOpen && (
-          <div className="border-t border-line bg-canvas px-4 py-4 lg:hidden">
+          <div className="border-t border-line bg-canvas px-4 py-4 xl:hidden">
             <div className="flex flex-col gap-1">
               {NAV_LINKS.map((item) => (
                 <Link
