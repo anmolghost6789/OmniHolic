@@ -11,7 +11,8 @@ export type TelegramAlertEvent =
   | "delivery_pending"
   | "daily_summary"
   | "support_escalation"
-  | "suspicious_event";
+  | "suspicious_event"
+  | "subscriber_signup";
 
 const SETTING_MAP: Record<TelegramAlertEvent, string | null> = {
   new_order: "notify_new_order",
@@ -23,6 +24,7 @@ const SETTING_MAP: Record<TelegramAlertEvent, string | null> = {
   daily_summary: "notify_daily_summary",
   support_escalation: "notify_support_escalation",
   suspicious_event: null,
+  subscriber_signup: null,
 };
 
 /**

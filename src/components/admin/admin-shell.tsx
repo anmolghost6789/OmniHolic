@@ -114,7 +114,12 @@ export function AdminShell({ admin }: { admin: { email: string; fullName: string
   const [inventoryData, setInventoryData] = useState<{ stock: Array<Record<string, unknown>>; movements: Array<Record<string, unknown>>; licenses: Array<Record<string, unknown>> }>({ stock: [], movements: [], licenses: [] });
   const [orders, setOrders] = useState<Array<Record<string, unknown>>>([]);
   const [refundsData, setRefundsData] = useState<{ refunds: Array<Record<string, unknown>>; payments: Array<Record<string, unknown>> }>({ refunds: [], payments: [] });
-  const [customersData, setCustomersData] = useState<{ customers: Array<Record<string, unknown>>; apiUsageSummary: Array<Record<string, unknown>> }>({ customers: [], apiUsageSummary: [] });
+  const [customersData, setCustomersData] = useState<{
+    customers: Array<Record<string, unknown>>;
+    apiUsageSummary: Array<Record<string, unknown>>;
+    subscribers?: Array<Record<string, unknown>>;
+    availabilityAlerts?: Array<Record<string, unknown>>;
+  }>({ customers: [], apiUsageSummary: [], subscribers: [], availabilityAlerts: [] });
   const [coupons, setCoupons] = useState<Array<Record<string, unknown>>>([]);
 
   const [newProdOpen, setNewProdOpen] = useState(false);
@@ -632,21 +637,67 @@ export function AdminShell({ admin }: { admin: { email: string; fullName: string
           )}
 
           {section === "customers" && (
-            <Table>
-              <TableHeader><TableRow><TableHead>Customer</TableHead><TableHead>Currency</TableHead><TableHead>Orders</TableHead><TableHead>Loyalty Pts</TableHead></TableRow></TableHeader>
-              <TableBody>
-                {customersData.customers.length === 0 ? (
-                  <TableRow><TableCell colSpan={4} className="text-center text-fg-muted">No customer accounts registered yet.</TableCell></TableRow>
-                ) : customersData.customers.map((c) => (
-                  <TableRow key={String(c.id)}>
-                    <TableCell><div className="font-medium text-fg">{String(c.full_name)}</div><div className="text-xs text-fg-muted">{String(c.email)}</div></TableCell>
-                    <TableCell className="text-xs">{String(c.preferred_currency)}</TableCell>
-                    <TableCell className="font-mono text-xs">{String(c.order_count)}</TableCell>
-                    <TableCell className="font-mono text-xs">{String(c.loyalty_points)}</TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
+            <div className="space-y-6">
+              <div>
+                <h2 className="mb-2.5 font-display text-sm font-semibold text-fg">Registered Customers</h2>
+                <Table>
+                  <TableHeader><TableRow><TableHead>Customer</TableHead><TableHead>Currency</TableHead><TableHead>Orders</TableHead><TableHead>Loyalty Pts</TableHead></TableRow></TableHeader>
+                  <TableBody>
+                    {customersData.customers.length === 0 ? (
+                      <TableRow><TableCell colSpan={4} className="text-center text-fg-muted">No customer accounts registered yet.</TableCell></TableRow>
+                    ) : customersData.customers.map((c) => (
+                      <TableRow key={String(c.id)}>
+                        <TableCell><div className="font-medium text-fg">{String(c.full_name)}</div><div className="text-xs text-fg-muted">{String(c.email)}</div></TableCell>
+                        <TableCell className="text-xs">{String(c.preferred_currency)}</TableCell>
+                        <TableCell className="font-mono text-xs">{String(c.order_count)}</TableCell>
+                        <TableCell className="font-mono text-xs">{String(c.loyalty_points)}</TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </div>
+
+              <div>
+                <h2 className="mb-2.5 font-display text-sm font-semibold text-fg">
+                  Notify Me / Newsletter Subscribers ({(customersData.subscribers || []).length})
+                </h2>
+                <Table>
+                  <TableHeader><TableRow><TableHead>Email</TableHead><TableHead>Status</TableHead><TableHead>Subscribed At</TableHead></TableRow></TableHeader>
+                  <TableBody>
+                    {(customersData.subscribers || []).length === 0 ? (
+                      <TableRow><TableCell colSpan={3} className="text-center text-fg-muted">No &ldquo;Notify Me&rdquo; signups yet.</TableCell></TableRow>
+                    ) : (customersData.subscribers || []).map((s) => (
+                      <TableRow key={String(s.id)}>
+                        <TableCell className="font-medium text-fg">{String(s.email)}</TableCell>
+                        <TableCell><Badge tone={s.subscribed ? "success" : "neutral"}>{s.subscribed ? "Subscribed" : "Unsubscribed"}</Badge></TableCell>
+                        <TableCell className="font-mono text-xs">{String(s.created_at).slice(0, 19).replace("T", " ")}</TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </div>
+
+              <div>
+                <h2 className="mb-2.5 font-display text-sm font-semibold text-fg">
+                  Out-of-Stock Restock Alerts ({(customersData.availabilityAlerts || []).length})
+                </h2>
+                <Table>
+                  <TableHeader><TableRow><TableHead>Email</TableHead><TableHead>Product / Plan</TableHead><TableHead>SKU</TableHead><TableHead>Requested At</TableHead></TableRow></TableHeader>
+                  <TableBody>
+                    {(customersData.availabilityAlerts || []).length === 0 ? (
+                      <TableRow><TableCell colSpan={4} className="text-center text-fg-muted">No restock alerts requested yet.</TableCell></TableRow>
+                    ) : (customersData.availabilityAlerts || []).map((a) => (
+                      <TableRow key={String(a.id)}>
+                        <TableCell className="font-medium text-fg">{String(a.email)}</TableCell>
+                        <TableCell className="text-xs">{String(a.product_name)} — {String(a.variant_name)}</TableCell>
+                        <TableCell className="font-mono text-xs">{String(a.sku)}</TableCell>
+                        <TableCell className="font-mono text-xs">{String(a.created_at).slice(0, 19).replace("T", " ")}</TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </div>
+            </div>
           )}
 
           {section === "api-usage" && (

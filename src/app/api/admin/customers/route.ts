@@ -42,5 +42,19 @@ export async function GET() {
     )
     .all();
 
-  return NextResponse.json({ customers, team, apiUsageSummary });
+  const subscribers = db
+    .prepare(`SELECT id, email, subscribed, created_at FROM newsletter_subscribers ORDER BY created_at DESC LIMIT 200`)
+    .all();
+
+  const availabilityAlerts = db
+    .prepare(
+      `SELECT aa.id, aa.email, aa.notified_at, aa.created_at, v.sku, v.name AS variant_name, p.name AS product_name
+       FROM availability_alerts aa
+       JOIN product_variants v ON v.id = aa.variant_id
+       JOIN products p ON p.id = v.product_id
+       ORDER BY aa.created_at DESC LIMIT 200`
+    )
+    .all();
+
+  return NextResponse.json({ customers, team, apiUsageSummary, subscribers, availabilityAlerts });
 }
