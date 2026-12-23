@@ -119,3 +119,4 @@ Deploy to Vercel:
 3. Run Supabase migrations (`0001`, `0002`, `0003`) and `seed.sql` on your Supabase project.
 4. Set `ENABLE_TEST_PAYMENT_SIMULATOR=false` in production.
 5. Verify live Razorpay webhook signature verification, Telegram test ping from `/admin`, and enable TOTP MFA on every administrator account.
+
