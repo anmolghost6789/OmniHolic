@@ -1,6 +1,7 @@
 import crypto from "node:crypto";
 import { cookies } from "next/headers";
 import { getSqliteDb } from "./db/sqlite";
+import { adminStore, remoteAdminSession } from "./db/admin-store";
 import { signSessionToken, verifySessionToken } from "./crypto";
 import type { CurrencyCode, LocaleCode, ThemeMode, UserSession } from "./types";
 
@@ -103,6 +104,8 @@ export async function getAdminSession(): Promise<UserSession | null> {
   const raw = store.get(ADMIN_COOKIE)?.value;
   const payload = verifySessionToken(raw);
   if (!payload || payload.scope !== "admin") return null;
+  const storeDb = adminStore();
+  if (storeDb) return remoteAdminSession(storeDb, payload.uid, Boolean(payload.mfaVerified));
   return hydrateUserSession(payload.uid, "admin", Boolean(payload.mfaVerified));
 }
 

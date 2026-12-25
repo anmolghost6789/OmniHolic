@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/auth";
 import { getSqliteDb } from "@/lib/db/sqlite";
+import { adminStore } from "@/lib/db/admin-store";
 
 export async function GET() {
   try {
@@ -21,7 +22,9 @@ export async function GET() {
     )
     .all();
 
-  const team = db
+  const remote = adminStore();
+  const team = remote ? (await remote.select("id,email,full_name,role_name,mfa_enabled,agent_available,last_login_at")
+    .order("created_at").throwOnError()).data : db
     .prepare(
       `SELECT au.id, u.email, u.full_name, r.name AS role_name, au.mfa_enabled, au.agent_available, au.last_login_at
        FROM admin_users au

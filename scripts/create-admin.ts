@@ -13,6 +13,18 @@ if (!email || !password || password.length < 10) {
   process.exit(1);
 }
 
+if (process.env.ADMIN_STORE === "supabase" || process.env.VERCEL) {
+  const { adminStore } = await import("../src/lib/db/admin-store.ts");
+  const remote = adminStore();
+  if (!remote) throw new Error("Missing Supabase admin configuration");
+  // Insert only. Never reset an existing production administrator on a rerun.
+  await remote.insert({
+    email, full_name: fullName, password_hash: hashPassword(password), role_name: "super_admin",
+  }).throwOnError();
+  console.log("Created Supabase administrator:", email);
+  process.exit(0);
+}
+
 const db = getSqliteDb();
 const now = new Date().toISOString();
 const existing = db.prepare(`SELECT id FROM users WHERE email = ?`).get(email);
